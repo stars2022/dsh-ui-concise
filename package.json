@@ -1,6 +1,6 @@
 {
   "name": "dsh-ui-concise",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Side-loaded Codex/macOS-style concise conversation mode for DeepSeek Harness WebUI",
   "license": "MIT",
   "type": "module",
