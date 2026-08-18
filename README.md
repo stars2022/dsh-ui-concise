@@ -17,60 +17,49 @@ DeepSeek Harness WebUI 的 Codex/macOS 风格简洁会话模式。
 - 没有任何可见过程内容的 Turn 不生成空 disclosure，只显示不可点击的耗时标签。
 - 中文、英文界面文案和 README 均已提供。
 
-## 兼容性
+## 兼容性与侧载方式
 
-当前补丁基于：
+当前侧载构建兼容：
 
 - DeepSeek Harness `0.1.0-rc.5`
 - 公开上游基线提交 `47f943859bef60e4160492346772ded9b24f765a`
 
-仓库提供的是源码集成补丁，而不是一套平行的 `conversation.view`。这是为了真正复用正常视图内部的滚动、分页、Assistant Markdown、消息操作和 keyed 工具 renderer；上游当前不允许第三方包直接导入这些展示实现。
+现在的 npm 包是 Harness 原生的 profile 侧载组合包：它声明 `dsh.bundle` 和 `dsh.client`，通过自己的 `cordis.patch.yml` 暂停内置 `ui-conversation` 行，并挂载同一套正常会话视图的简洁构建。它不是另画一套平行的 `conversation.view`：滚动、分页、Assistant Markdown、消息操作和 keyed 工具 renderer 都来自正常视图实现。
+
+安装过程不执行 `git apply`，也不修改 Harness 源码或会话数据。`cordis.patch.yml` 是 Harness profile 的原生挂载清单，不是源码补丁。
 
 ## 安装
 
-### npm 包
-
-Release 中的 npm tarball 可直接运行，无需全局安装：
+在 DeepSeek Harness 根目录运行。`dsh plugin` 会把包加入 `web` profile 的 `dsh.profile.bundles`，下次启动 WebUI 时自动加载浏览器 client：
 
 ```bash
-npm exec --package=https://github.com/stars2022/dsh-ui-concise/releases/download/v0.1.1/dsh-ui-concise-0.1.1.tgz -- dsh-ui-concise apply /path/to/deepseek-harness
+dsh plugin --profile web add dsh-ui-concise@0.1.2
+dsh web
 ```
 
-若包已发布到 npmjs，也可以执行：
+也可以直接从 GitHub Release 的 npm tarball 侧载：
 
 ```bash
-npx dsh-ui-concise@latest apply /path/to/deepseek-harness
+dsh plugin --profile web add \
+  https://github.com/stars2022/dsh-ui-concise/releases/download/v0.1.2/dsh-ui-concise-0.1.2.tgz
+dsh web
 ```
 
-只检查补丁能否应用而不修改文件：
+移除侧载并恢复内置普通视图：
 
 ```bash
-npx dsh-ui-concise@latest verify /path/to/deepseek-harness
+dsh plugin --profile web remove dsh-ui-concise
+dsh web
 ```
-
-### 源码仓库
-
-先准备 DeepSeek Harness 源码，然后执行：
-
-```bash
-./scripts/apply.sh /path/to/deepseek-harness
-```
-
-也可以手动应用：
-
-```bash
-git -C /path/to/deepseek-harness apply --3way /path/to/dsh-ui-concise/patches/dsh-ui-concise.patch
-```
-
-如果上游代码已经变化，`git apply --3way` 会明确报告冲突，不会静默覆盖新的实现。
 
 ## 验证
 
 ```bash
-./scripts/check.sh /path/to/deepseek-harness
+npm test
+npm pack --dry-run
 ```
 
-验证脚本会运行 `ui-conversation` 类型检查、组件测试、GUI 测试、单包 bundle 和 Web 前端构建。真实 Chromium 设置页场景也已覆盖默认开关、条件显示和持久状态。
+测试会检查 `dsh.bundle`、`dsh.client`、profile 挂载清单和浏览器 bundle 标识；发布流程还会打包并检查最终 tarball。
 
 ## 发布流程
 

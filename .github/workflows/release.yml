@@ -35,23 +35,14 @@ jobs:
       - name: Test package
         run: npm test
 
-      - name: Verify patch against supported upstream
-        shell: bash
-        run: |
-          upstream_dir="${RUNNER_TEMP}/deepseek-harness"
-          git init "${upstream_dir}"
-          git -C "${upstream_dir}" remote add origin https://github.com/deepseek-ai/DeepSeek-Harness.git
-          git -C "${upstream_dir}" fetch --depth=1 origin 47f943859bef60e4160492346772ded9b24f765a
-          git -C "${upstream_dir}" checkout --detach FETCH_HEAD
-          node bin/dsh-ui-concise.mjs verify "${upstream_dir}"
-
       - name: Build npm tarball
         shell: bash
         run: |
           mkdir -p dist
           npm pack --pack-destination dist
           package_file=$(find dist -maxdepth 1 -name '*.tgz' -print -quit)
-          npm exec --yes --package="./${package_file}" -- dsh-ui-concise --version
+          tar -tzf "${package_file}" | grep -Fx 'package/lib/client.js'
+          tar -tzf "${package_file}" | grep -Fx 'package/cordis.patch.yml'
           cd dist
           sha256sum ./*.tgz > SHA256SUMS
 

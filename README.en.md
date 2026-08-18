@@ -17,60 +17,49 @@ It extends the existing `ui-conversation` view instead of reimplementing Markdow
 - A Turn with no visible process content renders only a non-interactive duration label, never an empty disclosure.
 - Complete Chinese and English UI copy and documentation.
 
-## Compatibility
+## Compatibility and side-loading
 
-The current patch targets:
+The current side-loaded build targets:
 
 - DeepSeek Harness `0.1.0-rc.5`
 - Public upstream baseline commit `47f943859bef60e4160492346772ded9b24f765a`
 
-This repository ships a source-integration patch rather than a parallel `conversation.view`. That is what allows it to reuse the normal view's scrolling, paging, Assistant Markdown, message actions, and keyed Tool renderer. The current upstream package boundaries do not allow a third-party package to import those presentation implementations directly.
+The npm package is now a native Harness profile bundle: it declares both `dsh.bundle` and `dsh.client`. Its `cordis.patch.yml` disables the built-in `ui-conversation` row and mounts a side-loaded build of that same normal conversation view with concise projection enabled. It is not a second hand-written `conversation.view`; scrolling, paging, Assistant Markdown, message actions, and keyed Tool renderers remain the normal view implementation.
+
+Installation never runs `git apply` and does not modify Harness source or session data. `cordis.patch.yml` is the native Harness profile mount manifest, not a source-code patch.
 
 ## Installation
 
-### npm package
-
-Run the npm tarball attached to the Release without installing it globally:
+Run these commands from the DeepSeek Harness checkout. `dsh plugin` adds the package to the `web` profile's `dsh.profile.bundles`; the browser client is loaded automatically on the next WebUI start:
 
 ```bash
-npm exec --package=https://github.com/stars2022/dsh-ui-concise/releases/download/v0.1.1/dsh-ui-concise-0.1.1.tgz -- dsh-ui-concise apply /path/to/deepseek-harness
+dsh plugin --profile web add dsh-ui-concise@0.1.2
+dsh web
 ```
 
-When the package is available from npmjs, you can instead run:
+To install directly from the GitHub Release tarball:
 
 ```bash
-npx dsh-ui-concise@latest apply /path/to/deepseek-harness
+dsh plugin --profile web add \
+  https://github.com/stars2022/dsh-ui-concise/releases/download/v0.1.2/dsh-ui-concise-0.1.2.tgz
+dsh web
 ```
 
-Preflight the patch without changing files:
+Remove the side-load and return to the built-in ordinary view with:
 
 ```bash
-npx dsh-ui-concise@latest verify /path/to/deepseek-harness
+dsh plugin --profile web remove dsh-ui-concise
+dsh web
 ```
-
-### Source checkout
-
-Prepare a DeepSeek Harness checkout, then run:
-
-```bash
-./scripts/apply.sh /path/to/deepseek-harness
-```
-
-Or apply the patch manually:
-
-```bash
-git -C /path/to/deepseek-harness apply --3way /path/to/dsh-ui-concise/patches/dsh-ui-concise.patch
-```
-
-If upstream has moved, `git apply --3way` reports conflicts instead of silently overwriting newer code.
 
 ## Verification
 
 ```bash
-./scripts/check.sh /path/to/deepseek-harness
+npm test
+npm pack --dry-run
 ```
 
-The check script runs the ui-conversation typecheck and component suite, GUI tests, the package bundle, and the Web frontend build. A real Chromium settings scenario also covers defaults, conditional visibility, and persisted state.
+The checks validate the `dsh.bundle` and `dsh.client` declarations, profile mount manifest, browser bundle identity, and final tarball contents.
 
 ## Release workflow
 

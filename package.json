@@ -1,23 +1,44 @@
 {
   "name": "dsh-ui-concise",
-  "version": "0.1.1",
-  "description": "Codex/macOS-style concise conversation mode patch for DeepSeek Harness WebUI",
+  "version": "0.1.2",
+  "description": "Side-loaded Codex/macOS-style concise conversation mode for DeepSeek Harness WebUI",
   "license": "MIT",
   "type": "module",
-  "bin": {
-    "dsh-ui-concise": "bin/dsh-ui-concise.mjs"
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./invariant": "./lib/invariant.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
   },
   "files": [
-    "bin",
-    "patches",
-    "scripts/apply.sh",
-    "scripts/check.sh",
+    "lib",
+    "cordis.patch.yml",
     "README.md",
     "README.en.md",
     "LICENSE"
   ],
   "scripts": {
     "test": "node scripts/package-test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ],
+      "platform": "web"
+    }
   },
   "engines": {
     "node": ">=20"

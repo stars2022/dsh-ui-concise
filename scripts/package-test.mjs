@@ -1,25 +1,22 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const manifest = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))
-const patch = readFileSync(resolve(root, 'patches/dsh-ui-concise.patch'), 'utf8')
+const bundlePatch = readFileSync(resolve(root, 'cordis.patch.yml'), 'utf8')
+const clientBundle = readFileSync(resolve(root, 'lib/client.js'), 'utf8')
+const invariantBundle = readFileSync(resolve(root, 'lib/invariant.js'), 'utf8')
 
-function run(args) {
-  const result = spawnSync(process.execPath, [resolve(root, 'bin/dsh-ui-concise.mjs'), ...args], {
-    encoding: 'utf8',
-  })
-  assert.equal(result.status, 0, result.stderr)
-  return result.stdout
-}
-
-assert.equal(run(['--version']).trim(), manifest.version)
-assert.match(run(['--help']), /dsh-ui-concise apply/)
-assert.equal(run(['path']).trim(), resolve(root, 'patches/dsh-ui-concise.patch'))
-assert.match(patch, /^diff --git /m)
-assert.match(patch, /packages\/client\/ui-conversation\/src\/client\/chat\/ChatView\.tsx/)
+assert.deepEqual(manifest.dsh?.bundle, { patch: './cordis.patch.yml' })
+assert.equal(manifest.dsh?.client?.platform, 'web')
+assert.equal(manifest.exports['./client'], './lib/client.js')
+assert.equal(manifest.bin, undefined)
+assert.match(bundlePatch, /id: ui-conversation\n  disabled: true/)
+assert.match(bundlePatch, /name: dsh-ui-concise/)
+assert.match(clientBundle, /id: "dsh-ui-concise"/)
+assert.doesNotMatch(clientBundle, /id: "@deepseek-ai\/dsh-client-ui-conversation"/)
+assert.match(invariantBundle, /PACKAGE_NAME = "dsh-ui-concise"/)
 
 process.stdout.write('npm package checks passed\n')

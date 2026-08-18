@@ -1,0 +1,10 @@
+# Replace the stock conversation client with the side-loaded concise build.
+# The package contains the normal conversation view with the concise
+# projection layered inside it, so all Markdown, message chrome, and keyed
+# tool renderers remain the Harness implementations.
+- id: ui-conversation
+  disabled: true
+
+- insert:
+    - id: ui-conversation-concise
+      name: dsh-ui-concise
