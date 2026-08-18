@@ -8,7 +8,7 @@ DeepSeek Harness WebUI 的 Codex/macOS 风格简洁会话模式。
 
 ## 功能
 
-- 每个 Turn 使用一条纯计时器 disclosure：运行中实时显示“已处理 12秒”，正常完成后默认收起，中断、steering、达到最大 token 或失败时保持展开。
+- 每个 Turn 使用一条纯计时器 disclosure：运行中实时显示已处理时间，正常完成后默认收起，中断、steering、达到最大 token 或失败时保持展开。
 - 最终 Assistant 的答案块始终留在外层折叠之外；如果最终 Assistant 节点同时含有 reasoning，其 reasoning 块仍进入过程折叠。
 - 当前设置下可见且相邻的工具调用合并为一个第二层活动 disclosure，不以工具类别分栏；被隐藏的已结束 reasoning 不会切断分组，而可见 reasoning/文本仍会切断分组。展开后仍逐个显示原工具行与原工具详情。
 - 活动栏始终默认收起且可手动展开。运行时标题跟随最后一个活跃动作（如“正在读取文件”），全部完成后改为按出现顺序去重的完成式汇总（如“读取了文件运行了命令”）。隐藏思考时，活跃 reasoning 会并入当前活动并显示“正在思考”。
