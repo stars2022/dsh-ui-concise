@@ -30,20 +30,15 @@ Installation never runs `git apply` and does not modify Harness source or sessio
 
 ## Installation
 
-Run these commands from the DeepSeek Harness checkout. `dsh plugin` adds the package to the `web` profile's `dsh.profile.bundles`; the browser client is loaded automatically on the next WebUI start:
-
-```bash
-dsh plugin --profile web add dsh-ui-concise@0.1.2
-dsh web
-```
-
-To install directly from the GitHub Release tarball:
+Run these commands from the DeepSeek Harness checkout. `dsh plugin` adds the package to the `web` profile's `dsh.profile.bundles`; the browser client is loaded automatically on the next WebUI start. Until npmjs publishing is configured, install directly from the GitHub Release tarball:
 
 ```bash
 dsh plugin --profile web add \
   https://github.com/stars2022/dsh-ui-concise/releases/download/v0.1.2/dsh-ui-concise-0.1.2.tgz
 dsh web
 ```
+
+After the repository is configured with `NPM_TOKEN` and published to npmjs, `dsh plugin --profile web add dsh-ui-concise@latest` is also available.
 
 Remove the side-load and return to the built-in ordinary view with:
 

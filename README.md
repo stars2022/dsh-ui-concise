@@ -30,20 +30,15 @@ DeepSeek Harness WebUI 的 Codex/macOS 风格简洁会话模式。
 
 ## 安装
 
-在 DeepSeek Harness 根目录运行。`dsh plugin` 会把包加入 `web` profile 的 `dsh.profile.bundles`，下次启动 WebUI 时自动加载浏览器 client：
-
-```bash
-dsh plugin --profile web add dsh-ui-concise@0.1.2
-dsh web
-```
-
-也可以直接从 GitHub Release 的 npm tarball 侧载：
+在 DeepSeek Harness 根目录运行。`dsh plugin` 会把包加入 `web` profile 的 `dsh.profile.bundles`，下次启动 WebUI 时自动加载浏览器 client。当前请直接从 GitHub Release 的 npm tarball 侧载：
 
 ```bash
 dsh plugin --profile web add \
   https://github.com/stars2022/dsh-ui-concise/releases/download/v0.1.2/dsh-ui-concise-0.1.2.tgz
 dsh web
 ```
+
+仓库配置 `NPM_TOKEN` 并发布到 npmjs 后，也可以改用 `dsh plugin --profile web add dsh-ui-concise@latest`。
 
 移除侧载并恢复内置普通视图：
 
