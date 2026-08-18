@@ -22,11 +22,33 @@ It extends the existing `ui-conversation` view instead of reimplementing Markdow
 The current patch targets:
 
 - DeepSeek Harness `0.1.0-rc.5`
-- Upstream commit `802d357fd176bc1f6e78ec6646c66b599d83378d`
+- Public upstream baseline commit `47f943859bef60e4160492346772ded9b24f765a`
 
 This repository ships a source-integration patch rather than a parallel `conversation.view`. That is what allows it to reuse the normal view's scrolling, paging, Assistant Markdown, message actions, and keyed Tool renderer. The current upstream package boundaries do not allow a third-party package to import those presentation implementations directly.
 
 ## Installation
+
+### npm package
+
+Run the npm tarball attached to the Release without installing it globally:
+
+```bash
+npm exec --package=https://github.com/stars2022/dsh-ui-concise/releases/download/v0.1.1/dsh-ui-concise-0.1.1.tgz -- dsh-ui-concise apply /path/to/deepseek-harness
+```
+
+When the package is available from npmjs, you can instead run:
+
+```bash
+npx dsh-ui-concise@latest apply /path/to/deepseek-harness
+```
+
+Preflight the patch without changing files:
+
+```bash
+npx dsh-ui-concise@latest verify /path/to/deepseek-harness
+```
+
+### Source checkout
 
 Prepare a DeepSeek Harness checkout, then run:
 
@@ -49,6 +71,10 @@ If upstream has moved, `git apply --3way` reports conflicts instead of silently 
 ```
 
 The check script runs the ui-conversation typecheck and component suite, GUI tests, the package bundle, and the Web frontend build. A real Chromium settings scenario also covers defaults, conditional visibility, and persisted state.
+
+## Release workflow
+
+A version tag triggers GitHub Actions to verify the tag against `package.json`, test the npm package, run `npm pack`, generate a SHA-256 checksum, and attach both files to the GitHub Release. When the repository secret `NPM_TOKEN` is configured, the same workflow also publishes to npmjs with provenance.
 
 ## Design constraints
 

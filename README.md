@@ -22,11 +22,33 @@ DeepSeek Harness WebUI 的 Codex/macOS 风格简洁会话模式。
 当前补丁基于：
 
 - DeepSeek Harness `0.1.0-rc.5`
-- 上游提交 `802d357fd176bc1f6e78ec6646c66b599d83378d`
+- 公开上游基线提交 `47f943859bef60e4160492346772ded9b24f765a`
 
 仓库提供的是源码集成补丁，而不是一套平行的 `conversation.view`。这是为了真正复用正常视图内部的滚动、分页、Assistant Markdown、消息操作和 keyed 工具 renderer；上游当前不允许第三方包直接导入这些展示实现。
 
 ## 安装
+
+### npm 包
+
+Release 中的 npm tarball 可直接运行，无需全局安装：
+
+```bash
+npm exec --package=https://github.com/stars2022/dsh-ui-concise/releases/download/v0.1.1/dsh-ui-concise-0.1.1.tgz -- dsh-ui-concise apply /path/to/deepseek-harness
+```
+
+若包已发布到 npmjs，也可以执行：
+
+```bash
+npx dsh-ui-concise@latest apply /path/to/deepseek-harness
+```
+
+只检查补丁能否应用而不修改文件：
+
+```bash
+npx dsh-ui-concise@latest verify /path/to/deepseek-harness
+```
+
+### 源码仓库
 
 先准备 DeepSeek Harness 源码，然后执行：
 
@@ -49,6 +71,10 @@ git -C /path/to/deepseek-harness apply --3way /path/to/dsh-ui-concise/patches/ds
 ```
 
 验证脚本会运行 `ui-conversation` 类型检查、组件测试、GUI 测试、单包 bundle 和 Web 前端构建。真实 Chromium 设置页场景也已覆盖默认开关、条件显示和持久状态。
+
+## 发布流程
+
+版本 tag 会触发 GitHub Actions：校验 tag 与 `package.json` 版本、运行 npm 包测试、执行 `npm pack`、生成 SHA-256，并把 tarball 与校验文件附加到 GitHub Release。配置仓库 Secret `NPM_TOKEN` 后，同一流程还会通过 provenance 发布到 npmjs。
 
 ## 实现原则
 

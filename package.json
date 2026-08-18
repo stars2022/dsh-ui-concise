@@ -1,0 +1,42 @@
+{
+  "name": "dsh-ui-concise",
+  "version": "0.1.1",
+  "description": "Codex/macOS-style concise conversation mode patch for DeepSeek Harness WebUI",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "dsh-ui-concise": "bin/dsh-ui-concise.mjs"
+  },
+  "files": [
+    "bin",
+    "patches",
+    "scripts/apply.sh",
+    "scripts/check.sh",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/package-test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stars2022/dsh-ui-concise.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stars2022/dsh-ui-concise/issues"
+  },
+  "homepage": "https://github.com/stars2022/dsh-ui-concise#readme",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "webui",
+    "concise-mode"
+  ]
+}
